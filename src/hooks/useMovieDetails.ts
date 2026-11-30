@@ -2,7 +2,7 @@ import { queryOptions, useQuery } from '@tanstack/react-query';
 import { TMDB_DEFAULT_LANGUAGE, getMovieDetails } from '@/api/movies';
 import { queryClient } from '@/config/queryClient';
 
-export function movieDetailsQueryOptions(movieId: number) {
+function movieDetailsQueryOptions(movieId: number) {
   return queryOptions({
     queryKey: [
       'movies',
@@ -20,5 +20,5 @@ export function useMovieDetails(movieId: number) {
 }
 
 export function prefetchMovieDetails(movieId: number) {
-  return queryClient.query(movieDetailsQueryOptions(movieId)).catch(() => undefined);
+  queryClient.query(movieDetailsQueryOptions(movieId)).catch(() => undefined);
 }

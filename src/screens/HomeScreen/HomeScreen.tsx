@@ -37,18 +37,11 @@ export function HomeScreen() {
         onSelectTab={tabId => setSelectedTabId(tabId as MovieListType)}
       />
 
-      {isPending ? (
-        <MovieList
-          isPending
-          movies={[]}
-          onMoviePress={openMovie}
-          onMoviePressIn={prefetchMovieDetails}
-        />
-      ) : isError ? (
-        <LoadError message={error.message} onRetry={() => refetch()} />
+      {isError ? (
+        <LoadError message={error.message} onRetry={refetch} />
       ) : (
         <MovieList
-          isPending={false}
+          isPending={isPending}
           movies={data?.results ?? []}
           onMoviePress={openMovie}
           onMoviePressIn={prefetchMovieDetails}

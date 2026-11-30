@@ -20,6 +20,7 @@ const RootStack = createNativeStackNavigator({
       fontWeight: typography.title.fontWeight,
     },
     headerShadowVisible: false,
+    statusBarStyle: 'light',
     contentStyle: {
       backgroundColor: colors.background,
     },

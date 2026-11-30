@@ -1,6 +1,9 @@
 import type { MovieCrewMember, MovieDetails } from '@/types/movies';
-import { getBackdropUrl, getPosterUrl } from '@/utils/movieImage';
-import { detailPosterSize } from '@/utils/movieImage';
+import {
+  detailPosterSize,
+  getBackdropUrl,
+  getPosterUrl,
+} from '@/utils/movieImage';
 
 const FEATURED_JOBS = [
   'Director',
@@ -186,6 +189,10 @@ function formatShortDate(value: string | null | undefined): string | undefined {
   }
 
   return `${match[2]}/${match[3]}/${match[1]}`;
+}
+
+export function formatVoteCount(voteCount: number) {
+  return `${voteCount.toLocaleString('en-US')} votes`;
 }
 
 export function getMovieInfo(movie: MovieDetails) {

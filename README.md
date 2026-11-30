@@ -1,69 +1,69 @@
 # Mango Challenge
 
-React Native client for a TMDB coding challenge. The app lists movies, searches them, and opens a details screen.
+Cliente en React Native para un challenge de TMDB. La app lista películas, las busca y abre una pantalla de detalle.
 
 ## Stack
 
-- React Native CLI 0.88 with TypeScript in strict mode
-- React Navigation 7, static API, native stack
+- React Native CLI 0.88 con TypeScript en modo estricto
+- React Navigation 7, API estática, native stack
 - TanStack Query 5
 - Axios
 - React Native StyleSheet
 
-npm is the package manager. The native project name is `mangoChallenge`, which is the name already registered by the React Native CLI.
+Bun es el gestor de paquetes. El nombre del proyecto nativo es `mangoChallenge`, el mismo que ya registró la CLI de React Native.
 
-## Architecture
+## Arquitectura
 
-The code is split by layer under `src/`. Each layer has one job, and features are not split into their own folders.
+El código está dividido por capas dentro de `src/`. Cada capa tiene una sola responsabilidad, y las features no viven en carpetas propias.
 
-| Layer        | Responsibility                                            |
-| ------------ | --------------------------------------------------------- |
-| `api`        | Axios client and TMDB request functions. No React.        |
-| `types`      | TMDB response models, using the API's snake_case fields.  |
-| `config`     | Environment validation and the shared `QueryClient`.      |
-| `hooks`      | TanStack Query hooks and a generic debounce hook.         |
-| `navigation` | Static native stack.                                      |
-| `components` | Reusable UI such as cards, lists, tabs, and errors.       |
-| `screens`    | Screens, their StyleSheets, and screen-only helpers.      |
-| `theme`      | Color, spacing, type, and radius tokens.                  |
-| `utils`      | Helpers used by more than one screen, such as image URLs. |
+| Capa         | Responsabilidad                                                                 |
+| ------------ | ------------------------------------------------------------------------------- |
+| `api`        | Cliente de Axios y funciones de request a TMDB. Sin React.                      |
+| `types`      | Modelos de respuesta de TMDB, con los campos en snake_case de la API.           |
+| `config`     | Validación del entorno y el `QueryClient` compartido.                           |
+| `hooks`      | Hooks de TanStack Query y un hook genérico de debounce.                         |
+| `navigation` | Native stack estático.                                                          |
+| `components` | UI reutilizable: cards, listas, tabs y errores.                                 |
+| `screens`    | Pantallas, sus StyleSheets y helpers que solo usa esa pantalla.                 |
+| `theme`      | Tokens de color, espaciado, tipografía y radio.                                 |
+| `utils`      | Helpers usados por más de una pantalla, como las URLs de imágenes.              |
 
-Components live in `src/components/<Component>/`. Helpers used by only one screen live in `screens/<Screen>/utils/`. Shared helpers stay in `src/utils/`. Each file is imported directly. There are no barrel `index.ts` files. Styles sit beside the component as `<Component>.styles.ts`.
+Los componentes viven en `src/components/<Component>/`. Los helpers que usa una sola pantalla viven en `screens/<Screen>/utils/`. Los helpers compartidos quedan en `src/utils/`. Cada archivo se importa directo. No hay archivos barrel `index.ts`. Los estilos están junto al componente, como `<Component>.styles.ts`.
 
-`App.tsx` is the composition root. It renders `SafeAreaProvider`, `QueryClientProvider`, and `RootNavigator`. The `QueryClient` is created in `src/config/queryClient.ts`, outside of render. There is no extra provider component.
+`App.tsx` es la raíz de composición. Renderiza `SafeAreaProvider`, `QueryClientProvider` y `RootNavigator`. El `QueryClient` se crea en `src/config/queryClient.ts`, fuera del render. No hay un componente provider extra.
 
-Import application code through the `@/` alias, which points at `src/`. TypeScript path mapping, the Metro resolver, and the Jest mapper all understand it.
+El código de la aplicación se importa con el alias `@/`, que apunta a `src/`. El path mapping de TypeScript, el resolver de Metro y el mapper de Jest lo entienden.
 
-TanStack Query owns movies, search results, pagination, cache, and request status. The search field keeps its text in component state. There is no client store.
+TanStack Query es dueño de las películas, los resultados de búsqueda, la paginación, la caché y el estado de las requests. El campo de búsqueda guarda su texto en el estado del componente. No hay un store de cliente.
 
-## Prerequisites
+## Requisitos
 
-- Node.js 22.11 or newer
-- npm
+- Node.js 22.11 o superior
+- Bun 1.4.2
 - JDK 17
-- Android SDK, for Android builds
-- Xcode and CocoaPods, for iOS builds
-- Ruby, used through the repository `Gemfile`
+- Android SDK, para builds de Android
+- Xcode y CocoaPods, para builds de iOS
+- Ruby, usado a través del `Gemfile` del repositorio
 
-## Install
+## Instalación
 
 ```sh
-npm install
+bun install
 bundle install
 cd ios && bundle exec pod install && cd ..
 ```
 
-Run `bundle exec pod install` again after changing native dependencies.
+Vuelve a correr `bundle exec pod install` después de cambiar dependencias nativas.
 
-The Podfile allows non-modular includes inside framework modules. Xcode 27 otherwise stops while compiling React Native's prebuilt headers for the navigation pods.
+El Podfile permite includes no modulares dentro de framework modules. Si no, Xcode 27 se detiene al compilar los headers precompilados de React Native para los pods de navegación.
 
-## Environment
+## Entorno
 
-TMDB requests use a read access token. The app does not contain a token.
+Las requests a TMDB usan un token de acceso de lectura. La app no incluye un token.
 
-1. Open [TMDB API settings](https://www.themoviedb.org/settings/api).
-2. Copy the **API Read Access Token**. Do not use the short v3 API Key. The client sends the token as `Authorization: Bearer`.
-3. Copy the example file and paste the token:
+1. Abre la [configuración de la API de TMDB](https://www.themoviedb.org/settings/api).
+2. Copia el **API Read Access Token**. No uses la API Key corta de la v3. El cliente envía el token como `Authorization: Bearer`.
+3. Copia el archivo de ejemplo y pega el token:
 
 ```sh
 cp .env.example .env
@@ -73,56 +73,56 @@ cp .env.example .env
 TMDB_ACCESS_TOKEN=your_read_access_token
 ```
 
-4. Restart Metro so Babel inlines the new value:
+4. Reinicia Metro para que Babel incruste el valor nuevo:
 
 ```sh
-npm start -- --reset-cache
+bun start --reset-cache
 ```
 
-`.env` is gitignored. `.env.example` is committed and contains an empty token. Requests made without a token fail before they are sent, with an error that tells you to configure `TMDB_ACCESS_TOKEN`. The token is never written to logs by this project.
+`.env` está en gitignore. `.env.example` sí está en el repositorio y contiene un token vacío. Las requests sin token fallan antes de enviarse, con un error que indica configurar `TMDB_ACCESS_TOKEN`. Este proyecto nunca escribe el token en los logs.
 
-The token is still not secret. `react-native-dotenv` inlines it into the JavaScript bundle, and someone can extract it from a built app. Treat it as public client configuration. Official TMDB setup: [Getting started](https://developer.themoviedb.org/docs/getting-started).
+El token tampoco es un secreto. `react-native-dotenv` lo incrusta en el bundle de JavaScript, y se puede extraer de una app compilada. Trátalo como configuración pública del cliente. Setup oficial de TMDB: [Getting started](https://developer.themoviedb.org/docs/getting-started).
 
-## Run
+## Ejecución
 
-Start Metro:
+Arranca Metro:
 
 ```sh
-npm start
+bun start
 ```
 
-In a second terminal:
+En una segunda terminal:
 
 ```sh
-npm run android
-npm run ios
+bun run android
+bun run ios
 ```
 
-## Checks
+## Chequeos
 
 ```sh
-npm run typecheck
-npm run lint
-npm run format:check
-npm test
+bun run typecheck
+bun run lint
+bun run format:check
+bun run test
 ```
 
-## What is implemented
+## Qué está implementado
 
-- Typed native-stack routes: `Home` and `MovieDetails`
-- `MovieDetails` requires a numeric `movieId`
-- Axios client for `https://api.themoviedb.org/3`
-- `getPopularMovies`, `getMovieDetails`, and `searchMovies`
-- `usePopularMovies`, `useMovieDetails`, `useSearchMovies`, and `useDebounce`
-- TMDB image URL helper
-- Dark theme tokens
-- Home and movie details screens, including list, error, and loading states
+- Rutas tipadas del native stack: `Home` y `MovieDetails`
+- `MovieDetails` exige un `movieId` numérico
+- Cliente de Axios para `https://api.themoviedb.org/3`
+- `getPopularMovies`, `getMovieDetails` y `searchMovies`
+- `usePopularMovies`, `useMovieDetails`, `useSearchMovies` y `useDebounce`
+- Helper de URLs de imágenes de TMDB
+- Tokens del tema oscuro
+- Pantallas de home y de detalle, con estados de lista, error y carga
 
-## What is not implemented
+## Qué no está implementado
 
-- `FlatList` pagination
-- Favorites, authentication, offline storage, and animations
+- Paginación de `FlatList`
+- Favoritos, autenticación, almacenamiento offline y animaciones
 
-## TMDB attribution
+## Atribución de TMDB
 
-This product uses the TMDB API but is not endorsed or certified by TMDB.
+Este producto usa la API de TMDB, pero TMDB no lo respalda ni lo certifica.

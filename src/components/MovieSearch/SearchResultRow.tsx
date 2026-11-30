@@ -6,7 +6,7 @@ import { styles } from './SearchResultRow.styles';
 type SearchResultRowProps = {
   movie: Movie;
   onPress: () => void;
-  onPressIn?: () => void;
+  onPressIn: () => void;
 };
 
 function releaseYear(releaseDate: string) {

@@ -6,15 +6,15 @@ import { styles } from './SearchResultsDropdown.styles';
 type SearchResultsDropdownProps = {
   movies: Movie[];
   isError: boolean;
-  errorMessage?: string;
+  errorMessage: string;
   onMoviePress: (movieId: number) => void;
-  onMoviePressIn?: (movieId: number) => void;
+  onMoviePressIn: (movieId: number) => void;
 };
 
 export function SearchResultsDropdown({
   movies,
   isError,
-  errorMessage = 'Could not search movies.',
+  errorMessage,
   onMoviePress,
   onMoviePressIn,
 }: SearchResultsDropdownProps) {
@@ -35,13 +35,7 @@ export function SearchResultsDropdown({
               key={movie.id}
               movie={movie}
               onPress={() => onMoviePress(movie.id)}
-              onPressIn={
-                onMoviePressIn == null
-                  ? undefined
-                  : () => {
-                      void onMoviePressIn(movie.id);
-                    }
-              }
+              onPressIn={() => onMoviePressIn(movie.id)}
             />
           ))}
         </ScrollView>

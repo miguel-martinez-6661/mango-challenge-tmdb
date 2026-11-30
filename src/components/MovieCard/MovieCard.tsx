@@ -3,16 +3,13 @@ import { Image, Pressable, Text, View } from 'react-native';
 import { Movie } from '@/types/movies';
 import { getPosterUrl } from '@/utils/movieImage';
 import { styles } from './MovieCard.styles';
+import { formatVoteCount } from '@/utils/movieDetails';
 
 type MovieCardProps = {
   movie: Movie;
   onPress: (movieId: number) => void;
-  onPressIn?: (movieId: number) => void;
+  onPressIn: (movieId: number) => void;
 };
-
-function formatVoteCount(voteCount: number) {
-  return `${voteCount.toLocaleString('en-US')} votes`;
-}
 
 function MovieCardComponent({ movie, onPress, onPressIn }: MovieCardProps) {
   const posterUrl = getPosterUrl(movie.poster_path);
@@ -24,13 +21,7 @@ function MovieCardComponent({ movie, onPress, onPressIn }: MovieCardProps) {
       accessibilityRole="button"
       style={styles.container}
       onPress={() => onPress(movie.id)}
-      onPressIn={
-        onPressIn == null
-          ? undefined
-          : () => {
-              void onPressIn(movie.id);
-            }
-      }
+      onPressIn={() => onPressIn(movie.id)}
     >
       {posterUrl == null ? (
         <View style={styles.skeletonImage} />
