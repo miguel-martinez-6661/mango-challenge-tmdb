@@ -2,6 +2,27 @@
 
 Cliente en React Native para un challenge de TMDB. La app lista películas, las busca y abre una pantalla de detalle.
 
+
+## Screenshots
+
+<table>
+  <tr>
+    <th>iOS</th>
+    <th>Android</th>
+  </tr>
+  <tr>
+    <td>
+      <img width="320" alt="Screenshot iPhone 16 Pro Max 2026-11-30 at 17 05 01" src="https://github.com/user-attachments/assets/ef034406-1d54-46c7-bfaf-cdae411f01ab" />
+    </td>
+    <td>
+<img width="320" alt="image" src="https://github.com/user-attachments/assets/15bedde2-e0e5-4e70-bf48-b8b34c03ff8c" />
+    </td>
+  </tr>
+</table>
+
+
+
+
 ## Stack
 
 - React Native CLI 0.88 con TypeScript en modo estricto
