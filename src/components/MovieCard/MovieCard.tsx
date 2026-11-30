@@ -1,9 +1,8 @@
 import { memo } from 'react';
 import { Image, Pressable, Text, View } from 'react-native';
 import { Movie } from '@/types/movies';
-import { getPosterUrl } from '@/utils/movieImage';
+import { formatVoteCount, getPosterUrl } from '@/utils';
 import { styles } from './MovieCard.styles';
-import { formatVoteCount } from '@/utils/movieDetails';
 
 type MovieCardProps = {
   movie: Movie;

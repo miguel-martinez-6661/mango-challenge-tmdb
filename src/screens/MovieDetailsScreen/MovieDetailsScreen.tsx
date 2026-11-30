@@ -13,8 +13,8 @@ import {
 } from 'react-native';
 import { LoadError } from '@/components/LoadError/LoadError';
 import { ScoreRing } from '@/components/ScoreRing/ScoreRing';
-import { useMovieDetails } from '@/hooks/useMovieDetails';
-import { getMovieInfo } from '@/utils/movieDetails';
+import { useMovieDetails } from '@/hooks';
+import { getMovieInfo } from '@/utils';
 import { MovieDetailsSkeleton } from './MovieDetailsScreen.skeleton';
 import { styles } from './MovieDetailsScreen.styles';
 

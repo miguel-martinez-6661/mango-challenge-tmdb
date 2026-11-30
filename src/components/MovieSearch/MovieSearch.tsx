@@ -8,9 +8,7 @@ import {
   View,
 } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
-import { useDebounce } from '@/hooks/useDebounce';
-import { prefetchMovieDetails } from '@/hooks/useMovieDetails';
-import { useSearchMovies } from '@/hooks/useSearchMovies';
+import { prefetchMovieDetails, useDebounce, useSearchMovies } from '@/hooks';
 import { colors } from '@/theme';
 import { SearchResultsDropdown } from './SearchResultsDropdown';
 import { styles } from './MovieSearch.styles';

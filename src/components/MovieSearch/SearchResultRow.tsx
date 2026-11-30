@@ -1,6 +1,6 @@
 import { Image, Pressable, Text, View } from 'react-native';
 import type { Movie } from '@/types/movies';
-import { getPosterUrl } from '@/utils/movieImage';
+import { getPosterUrl } from '@/utils';
 import { styles } from './SearchResultRow.styles';
 
 type SearchResultRowProps = {

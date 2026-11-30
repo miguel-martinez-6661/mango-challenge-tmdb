@@ -1,0 +1,1 @@
+export { useMoviesByType } from './useMoviesByType';

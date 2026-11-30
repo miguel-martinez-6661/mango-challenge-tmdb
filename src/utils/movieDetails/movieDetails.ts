@@ -3,7 +3,7 @@ import {
   detailPosterSize,
   getBackdropUrl,
   getPosterUrl,
-} from '@/utils/movieImage';
+} from '../movieImage';
 
 const FEATURED_JOBS = [
   'Director',

@@ -10,17 +10,6 @@ import { apiClient } from './client';
 export const TMDB_DEFAULT_LANGUAGE = 'en-US';
 export const TMDB_MAX_PAGE = 500;
 
-export function getNextTmdbPage(
-  page: number,
-  totalPages: number,
-): number | undefined {
-  if (page < totalPages && page < TMDB_MAX_PAGE) {
-    return page + 1;
-  }
-
-  return undefined;
-}
-
 export async function getMoviesByType(
   type: MovieListType,
   page = 1,
