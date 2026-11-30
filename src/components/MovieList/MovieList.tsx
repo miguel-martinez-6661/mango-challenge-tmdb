@@ -1,9 +1,5 @@
 import { useCallback, useEffect, useRef } from 'react';
-import {
-  Animated,
-  FlatList,
-  type ListRenderItemInfo,
-} from 'react-native';
+import { Animated, FlatList, type ListRenderItemInfo } from 'react-native';
 import { Movie } from '@/types/movies';
 import { MovieCard } from '../MovieCard/MovieCard';
 import { movieCardRowHeight } from '../MovieCard/MovieCard.styles';

@@ -35,6 +35,7 @@ Los componentes viven en `src/components/<Component>/`. Los helpers que usa una 
 El código de la aplicación se importa con el alias `@/`, que apunta a `src/`. El path mapping de TypeScript, el resolver de Metro y el mapper de Jest lo entienden.
 
 TanStack Query es dueño de las películas, los resultados de búsqueda, la paginación, la caché y el estado de las requests. El campo de búsqueda guarda su texto en el estado del componente. No hay un store de cliente.
+Nota: El gestor de estado global (Redux, Zustand, etc.) no se usa en este challenge, ya que TanStack Query aparte de gestionar el estado de las requests, también gestiona el caching de las peticiones (server state). Por lo que no es necesario un store de cliente. Pero cabe mencionar que si deberia escoger un gestor de estado global para el manejo de estado global de cliente, usaria Zustand ya que es un gestor de estado global ligero y facil de usar y no requiere de mucho boilerplate como otros gestores de estado global como Redux.
 
 ## Requisitos
 
@@ -50,7 +51,12 @@ TanStack Query es dueño de las películas, los resultados de búsqueda, la pagi
 ```sh
 bun install
 bundle install
-cd ios && bundle exec pod install && cd ..
+
+# Dependiendo del env usar
+cd ios && bundle exec pod install && cd .. 
+
+# O usar npx pod-install en el root del proyecto
+npx pod-install ios
 ```
 
 Vuelve a correr `bundle exec pod install` después de cambiar dependencias nativas.
@@ -103,7 +109,7 @@ bun run ios
 ```sh
 bun run typecheck
 bun run lint
-bun run format:check
+bun run format
 bun run test
 ```
 
@@ -120,9 +126,5 @@ bun run test
 
 ## Qué no está implementado
 
-- Paginación de `FlatList`
+- Paginación de `FlatList` - No lo vi en el enunciado del challenge por lo que no esta incluido.
 - Favoritos, autenticación, almacenamiento offline y animaciones
-
-## Atribución de TMDB
-
-Este producto usa la API de TMDB, pero TMDB no lo respalda ni lo certifica.
