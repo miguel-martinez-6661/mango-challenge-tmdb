@@ -1,97 +1,128 @@
-This is a new [**React Native**](https://reactnative.dev) project, bootstrapped using [`@react-native-community/cli`](https://github.com/react-native-community/cli).
+# Mango Challenge
 
-# Getting Started
+React Native client for a TMDB coding challenge. The app lists movies, searches them, and opens a details screen.
 
-> **Note**: Make sure you have completed the [Set Up Your Environment](https://reactnative.dev/docs/set-up-your-environment) guide before proceeding.
+## Stack
 
-## Step 1: Start Metro
+- React Native CLI 0.88 with TypeScript in strict mode
+- React Navigation 7, static API, native stack
+- TanStack Query 5
+- Axios
+- React Native StyleSheet
 
-First, you will need to run **Metro**, the JavaScript build tool for React Native.
+npm is the package manager. The native project name is `mangoChallenge`, which is the name already registered by the React Native CLI.
 
-To start the Metro dev server, run the following command from the root of your React Native project:
+## Architecture
+
+The code is split by layer under `src/`. Each layer has one job, and features are not split into their own folders.
+
+| Layer        | Responsibility                                            |
+| ------------ | --------------------------------------------------------- |
+| `api`        | Axios client and TMDB request functions. No React.        |
+| `types`      | TMDB response models, using the API's snake_case fields.  |
+| `config`     | Environment validation and the shared `QueryClient`.      |
+| `hooks`      | TanStack Query hooks and a generic debounce hook.         |
+| `navigation` | Static native stack.                                      |
+| `components` | Reusable UI such as cards, lists, tabs, and errors.       |
+| `screens`    | Screens, their StyleSheets, and screen-only helpers.      |
+| `theme`      | Color, spacing, type, and radius tokens.                  |
+| `utils`      | Helpers used by more than one screen, such as image URLs. |
+
+Components live in `src/components/<Component>/`. Helpers used by only one screen live in `screens/<Screen>/utils/`. Shared helpers stay in `src/utils/`. Each file is imported directly. There are no barrel `index.ts` files. Styles sit beside the component as `<Component>.styles.ts`.
+
+`App.tsx` is the composition root. It renders `SafeAreaProvider`, `QueryClientProvider`, and `RootNavigator`. The `QueryClient` is created in `src/config/queryClient.ts`, outside of render. There is no extra provider component.
+
+Import application code through the `@/` alias, which points at `src/`. TypeScript path mapping, the Metro resolver, and the Jest mapper all understand it.
+
+TanStack Query owns movies, search results, pagination, cache, and request status. The search field keeps its text in component state. There is no client store.
+
+## Prerequisites
+
+- Node.js 22.11 or newer
+- npm
+- JDK 17
+- Android SDK, for Android builds
+- Xcode and CocoaPods, for iOS builds
+- Ruby, used through the repository `Gemfile`
+
+## Install
 
 ```sh
-# Using npm
-npm start
-
-# OR using Yarn
-yarn start
-```
-
-## Step 2: Build and run your app
-
-With Metro running, open a new terminal window/pane from the root of your React Native project, and use one of the following commands to build and run your Android or iOS app:
-
-### Android
-
-```sh
-# Using npm
-npm run android
-
-# OR using Yarn
-yarn android
-```
-
-### iOS
-
-For iOS, remember to install CocoaPods dependencies (this only needs to be run on first clone or after updating native deps).
-
-The first time you create a new project, run the Ruby bundler to install CocoaPods itself:
-
-```sh
+npm install
 bundle install
+cd ios && bundle exec pod install && cd ..
 ```
 
-Then, and every time you update your native dependencies, run:
+Run `bundle exec pod install` again after changing native dependencies.
+
+The Podfile allows non-modular includes inside framework modules. Xcode 27 otherwise stops while compiling React Native's prebuilt headers for the navigation pods.
+
+## Environment
+
+TMDB requests use a read access token. The app does not contain a token.
+
+1. Open [TMDB API settings](https://www.themoviedb.org/settings/api).
+2. Copy the **API Read Access Token**. Do not use the short v3 API Key. The client sends the token as `Authorization: Bearer`.
+3. Copy the example file and paste the token:
 
 ```sh
-bundle exec pod install
+cp .env.example .env
 ```
 
-For more information, please visit [CocoaPods Getting Started guide](https://guides.cocoapods.org/using/getting-started.html).
+```env
+TMDB_ACCESS_TOKEN=your_read_access_token
+```
+
+4. Restart Metro so Babel inlines the new value:
 
 ```sh
-# Using npm
+npm start -- --reset-cache
+```
+
+`.env` is gitignored. `.env.example` is committed and contains an empty token. Requests made without a token fail before they are sent, with an error that tells you to configure `TMDB_ACCESS_TOKEN`. The token is never written to logs by this project.
+
+The token is still not secret. `react-native-dotenv` inlines it into the JavaScript bundle, and someone can extract it from a built app. Treat it as public client configuration. Official TMDB setup: [Getting started](https://developer.themoviedb.org/docs/getting-started).
+
+## Run
+
+Start Metro:
+
+```sh
+npm start
+```
+
+In a second terminal:
+
+```sh
+npm run android
 npm run ios
-
-# OR using Yarn
-yarn ios
 ```
 
-If everything is set up correctly, you should see your new app running in the Android Emulator, iOS Simulator, or your connected device.
+## Checks
 
-This is one way to run your app — you can also build it directly from Android Studio or Xcode.
+```sh
+npm run typecheck
+npm run lint
+npm run format:check
+npm test
+```
 
-## Step 3: Modify your app
+## What is implemented
 
-Now that you have successfully run the app, let's make changes!
+- Typed native-stack routes: `Home` and `MovieDetails`
+- `MovieDetails` requires a numeric `movieId`
+- Axios client for `https://api.themoviedb.org/3`
+- `getPopularMovies`, `getMovieDetails`, and `searchMovies`
+- `usePopularMovies`, `useMovieDetails`, `useSearchMovies`, and `useDebounce`
+- TMDB image URL helper
+- Dark theme tokens
+- Home and movie details screens, including list, error, and loading states
 
-Open `App.tsx` in your text editor of choice and make some changes. When you save, your app will automatically update and reflect these changes — this is powered by [Fast Refresh](https://reactnative.dev/docs/fast-refresh).
+## What is not implemented
 
-When you want to forcefully reload, for example to reset the state of your app, you can perform a full reload:
+- `FlatList` pagination
+- Favorites, authentication, offline storage, and animations
 
-- **Android**: Press the <kbd>R</kbd> key twice or select **"Reload"** from the **Dev Menu**, accessed via <kbd>Ctrl</kbd> + <kbd>M</kbd> (Windows/Linux) or <kbd>Cmd ⌘</kbd> + <kbd>M</kbd> (macOS).
-- **iOS**: Press <kbd>R</kbd> in iOS Simulator.
+## TMDB attribution
 
-## Congratulations! :tada:
-
-You've successfully run and modified your React Native App. :partying_face:
-
-### Now what?
-
-- If you want to add this new React Native code to an existing application, check out the [Integration guide](https://reactnative.dev/docs/integration-with-existing-apps).
-- If you're curious to learn more about React Native, check out the [docs](https://reactnative.dev/docs/getting-started).
-
-# Troubleshooting
-
-If you're having issues getting the above steps to work, see the [Troubleshooting](https://reactnative.dev/docs/troubleshooting) page.
-
-# Learn More
-
-To learn more about React Native, take a look at the following resources:
-
-- [React Native Website](https://reactnative.dev) - learn more about React Native.
-- [Getting Started](https://reactnative.dev/docs/environment-setup) - an **overview** of React Native and how setup your environment.
-- [Learn the Basics](https://reactnative.dev/docs/getting-started) - a **guided tour** of the React Native **basics**.
-- [Blog](https://reactnative.dev/blog) - read the latest official React Native **Blog** posts.
-- [`@facebook/react-native`](https://github.com/facebook/react-native) - the Open Source; GitHub **repository** for React Native.
+This product uses the TMDB API but is not endorsed or certified by TMDB.

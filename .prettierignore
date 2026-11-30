@@ -1,0 +1,10 @@
+node_modules
+coverage
+vendor
+ios/Pods
+ios/build
+ios/**/*.xcassets
+android/build
+android/.gradle
+package-lock.json
+Gemfile.lock
