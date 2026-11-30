@@ -22,9 +22,7 @@ describe('ScoreRing', () => {
   ])('styles %s as its score band', (percent, band, label) => {
     const ring = renderRing(percent);
 
-    expect(ring.props.accessibilityLabel).toBe(
-      `User score ${label} percent`,
-    );
+    expect(ring.props.accessibilityLabel).toBe(`User score ${label} percent`);
     expect(ring.props.style).toEqual(expect.arrayContaining([band]));
   });
 

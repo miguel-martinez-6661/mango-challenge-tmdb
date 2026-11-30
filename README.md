@@ -16,17 +16,17 @@ Bun es el gestor de paquetes. El nombre del proyecto nativo es `mangoChallenge`,
 
 El código está dividido por capas dentro de `src/`. Cada capa tiene una sola responsabilidad, y las features no viven en carpetas propias.
 
-| Capa         | Responsabilidad                                                                 |
-| ------------ | ------------------------------------------------------------------------------- |
-| `api`        | Cliente de Axios y funciones de request a TMDB. Sin React.                      |
-| `types`      | Modelos de respuesta de TMDB, con los campos en snake_case de la API.           |
-| `config`     | Validación del entorno y el `QueryClient` compartido.                           |
-| `hooks`      | Hooks de TanStack Query y un hook genérico de debounce.                         |
-| `navigation` | Native stack estático.                                                          |
-| `components` | UI reutilizable: cards, listas, tabs y errores.                                 |
-| `screens`    | Pantallas, sus StyleSheets y helpers que solo usa esa pantalla.                 |
-| `theme`      | Tokens de color, espaciado, tipografía y radio.                                 |
-| `utils`      | Helpers usados por más de una pantalla, como las URLs de imágenes.              |
+| Capa         | Responsabilidad                                                       |
+| ------------ | --------------------------------------------------------------------- |
+| `api`        | Cliente de Axios y funciones de request a TMDB. Sin React.            |
+| `types`      | Modelos de respuesta de TMDB, con los campos en snake_case de la API. |
+| `config`     | Validación del entorno y el `QueryClient` compartido.                 |
+| `hooks`      | Hooks de TanStack Query y un hook genérico de debounce.               |
+| `navigation` | Native stack estático.                                                |
+| `components` | UI reutilizable: cards, listas, tabs y errores.                       |
+| `screens`    | Pantallas, sus StyleSheets y helpers que solo usa esa pantalla.       |
+| `theme`      | Tokens de color, espaciado, tipografía y radio.                       |
+| `utils`      | Helpers usados por más de una pantalla, como las URLs de imágenes.    |
 
 Los componentes viven en `src/components/<Component>/`. Los helpers que usa una sola pantalla viven en `screens/<Screen>/utils/`. Los helpers compartidos quedan en `src/utils/`. Cada archivo se importa directo. No hay archivos barrel `index.ts`. Los estilos están junto al componente, como `<Component>.styles.ts`.
 
@@ -53,7 +53,7 @@ bun install
 bundle install
 
 # Dependiendo del env usar
-cd ios && bundle exec pod install && cd .. 
+cd ios && bundle exec pod install && cd ..
 
 # O usar npx pod-install en el root del proyecto
 npx pod-install ios

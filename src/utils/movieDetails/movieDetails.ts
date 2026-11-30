@@ -1,9 +1,5 @@
 import type { MovieCrewMember, MovieDetails } from '@/types/movies';
-import {
-  detailPosterSize,
-  getBackdropUrl,
-  getPosterUrl,
-} from '../movieImage';
+import { detailPosterSize, getBackdropUrl, getPosterUrl } from '../movieImage';
 
 const FEATURED_JOBS = [
   'Director',

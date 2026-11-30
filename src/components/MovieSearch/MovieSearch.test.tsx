@@ -170,7 +170,9 @@ describe('MovieSearch', () => {
   });
 
   test('dismisses the dropdown from the backdrop and after blur', () => {
-    const dismiss = jest.spyOn(Keyboard, 'dismiss').mockImplementation(() => {});
+    const dismiss = jest
+      .spyOn(Keyboard, 'dismiss')
+      .mockImplementation(() => {});
     mockedSearch.mockReturnValue(
       searchState({
         data: {

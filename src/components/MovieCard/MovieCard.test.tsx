@@ -60,7 +60,9 @@ describe('MovieCard', () => {
 
   test('reports the movie id when pressed', () => {
     const { renderer, onPress, onPressIn } = renderCard();
-    const pressable = renderer.root.findByProps({ accessibilityRole: 'button' });
+    const pressable = renderer.root.findByProps({
+      accessibilityRole: 'button',
+    });
 
     pressable.props.onPress();
     pressable.props.onPressIn();

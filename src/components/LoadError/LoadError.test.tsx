@@ -34,9 +34,7 @@ describe('LoadError', () => {
     });
 
     expect(labels(renderer!)).toContain('Network request failed');
-    renderer!.root
-      .findByProps({ accessibilityRole: 'button' })
-      .props.onPress();
+    renderer!.root.findByProps({ accessibilityRole: 'button' }).props.onPress();
 
     expect(onRetry).toHaveBeenCalledTimes(1);
   });
