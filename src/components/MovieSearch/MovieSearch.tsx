@@ -15,73 +15,81 @@ import { styles } from './MovieSearch.styles';
 
 const SEARCH_DEBOUNCE_MS = 300;
 const BLUR_DISMISS_MS = 200;
+const SEARCH_ERROR_FALLBACK = 'Could not search movies.';
 
 export function MovieSearch() {
   const [searchTerm, setSearchTerm] = useState('');
-  const debouncedQuery = useDebounce(searchTerm.trim(), SEARCH_DEBOUNCE_MS);
-  const { data, isFetching, isSuccess, isError, error } =
-    useSearchMovies(debouncedQuery);
-  const { navigate } = useNavigation();
   const [isFocused, setIsFocused] = useState(false);
   const [isDismissed, setIsDismissed] = useState(false);
   const [fieldHeight, setFieldHeight] = useState(0);
   const blurTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   const trimmedInput = searchTerm.trim();
-  const querySettled =
-    trimmedInput.length > 0 && trimmedInput === debouncedQuery;
+  const debouncedQuery = useDebounce(trimmedInput, SEARCH_DEBOUNCE_MS);
+  const { data, isFetching, isSuccess, isError, error } =
+    useSearchMovies(debouncedQuery);
+  const { navigate } = useNavigation();
+
+  const hasQuery = trimmedInput.length > 0;
+  const querySettled = hasQuery && trimmedInput === debouncedQuery;
+  const isWaitingForResults = hasQuery && (isFetching || !querySettled);
+  const hasSettledResults = querySettled && !isFetching;
   const movies = data?.results ?? [];
+  const errorMessage =
+    error instanceof Error ? error.message : SEARCH_ERROR_FALLBACK;
+
   const showDropdown =
     isFocused &&
     !isDismissed &&
     fieldHeight > 0 &&
-    querySettled &&
-    !isFetching &&
+    hasSettledResults &&
     (isSuccess || isError);
 
-  useEffect(() => {
-    return () => {
-      if (blurTimeoutRef.current != null) {
-        clearTimeout(blurTimeoutRef.current);
-      }
-    };
-  }, []);
-
-  const open = () => {
-    if (blurTimeoutRef.current != null) {
-      clearTimeout(blurTimeoutRef.current);
-      blurTimeoutRef.current = null;
+  const cancelScheduledBlur = () => {
+    if (blurTimeoutRef.current == null) {
+      return;
     }
 
+    clearTimeout(blurTimeoutRef.current);
+    blurTimeoutRef.current = null;
+  };
+
+  useEffect(() => cancelScheduledBlur, []);
+
+  const focusSearch = () => {
+    cancelScheduledBlur();
     setIsDismissed(false);
     setIsFocused(true);
   };
 
-  const hideDropdown = () => {
-    if (blurTimeoutRef.current != null) {
-      clearTimeout(blurTimeoutRef.current);
-      blurTimeoutRef.current = null;
-    }
-
+  const dismissDropdown = () => {
+    cancelScheduledBlur();
     setIsDismissed(true);
     setIsFocused(false);
     Keyboard.dismiss();
   };
 
-  const scheduleClose = () => {
+  const scheduleBlur = () => {
     blurTimeoutRef.current = setTimeout(() => {
       setIsFocused(false);
     }, BLUR_DISMISS_MS);
   };
 
   const openMovie = (movieId: number) => {
-    if (blurTimeoutRef.current != null) {
-      clearTimeout(blurTimeoutRef.current);
-      blurTimeoutRef.current = null;
-    }
-
+    cancelScheduledBlur();
     setIsFocused(false);
     navigate('MovieDetails', { movieId });
+  };
+
+  const updateSearchTerm = (value: string) => {
+    setIsDismissed(false);
+    setSearchTerm(value);
+  };
+
+  const rememberFieldHeight = (height: number) => {
+    setFieldHeight(currentHeight =>
+      currentHeight === height ? currentHeight : height,
+    );
   };
 
   return (
@@ -89,10 +97,7 @@ export function MovieSearch() {
       <View
         style={styles.field}
         onLayout={event => {
-          const nextHeight = event.nativeEvent.layout.height;
-          setFieldHeight(currentHeight =>
-            currentHeight === nextHeight ? currentHeight : nextHeight,
-          );
+          rememberFieldHeight(event.nativeEvent.layout.height);
         }}
       >
         <TextInput
@@ -106,17 +111,14 @@ export function MovieSearch() {
           returnKeyType="search"
           style={styles.input}
           value={searchTerm}
-          onBlur={scheduleClose}
-          onChangeText={value => {
-            setIsDismissed(false);
-            setSearchTerm(value);
-          }}
-          onFocus={open}
+          onBlur={scheduleBlur}
+          onChangeText={updateSearchTerm}
+          onFocus={focusSearch}
         />
-        {trimmedInput.length > 0 && (isFetching || !querySettled) ? (
+        {isWaitingForResults ? (
           <ActivityIndicator color={colors.accent} size="small" />
         ) : null}
-        {trimmedInput.length > 0 && querySettled && !isFetching ? (
+        {hasSettledResults ? (
           <Pressable
             accessibilityLabel="Clear search"
             accessibilityRole="button"
@@ -137,14 +139,10 @@ export function MovieSearch() {
           <Pressable
             accessible={false}
             style={styles.backdrop}
-            onPress={hideDropdown}
+            onPress={dismissDropdown}
           />
           <SearchResultsDropdown
-            errorMessage={
-              error instanceof Error
-                ? error.message
-                : 'Could not search movies.'
-            }
+            errorMessage={errorMessage}
             isError={isError}
             movies={movies}
             onMoviePress={openMovie}
